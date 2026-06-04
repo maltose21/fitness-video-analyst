@@ -1,0 +1,26 @@
+{
+  "user_id": "test_user",
+  "last_updated": "2026-05-08",
+  "profile": {
+    "gender": "男",
+    "age": 30,
+    "height_cm": 175,
+    "weight_kg": 70,
+    "push_ups": 15,
+    "pull_ups": 5,
+    "squat_reps": 20,
+    "squat_weight_kg": 0,
+    "deadlift_kg": 60,
+    "plank_sec": 60,
+    "training_goal": "增肌",
+    "training_frequency_per_week": 4,
+    "training_duration_min": 60,
+    "injuries": [
+      "无"
+    ],
+    "chronic_diseases": [
+      "无"
+    ],
+    "exercise_habit": "每周跑步2-3次"
+  }
+}

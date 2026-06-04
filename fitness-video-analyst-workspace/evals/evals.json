@@ -1,0 +1,53 @@
+{
+  "skill_name": "fitness-video-analyst",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "https://www.bilibili.com/video/BV1p1qxBME6N 帮我总结训练计划",
+      "expected_output": "收集用户档案 → 下载视频+弹幕 → 提取动作清单(≥5个) → 8维评估 → FITT参数 → 双Agent共识 → 切片+HTML报告",
+      "validation_criteria": ["user_profile.json 更新", "动作清单≥5个", "8维评估表格", "训练计划含组数/次数/休息", "输出目录存在"]
+    },
+    {
+      "id": 2,
+      "prompt": "https://www.youtube.com/watch?v=dQw4w9WgXcQ 这个肩部训练适合新手吗",
+      "expected_output": "下载YouTube视频+字幕 → 识别动作 → 评估用户适配度(新手) → 给出建议",
+      "validation_criteria": ["用户水平判定", "适配度评分", "替代动作建议(如有不适合)"]
+    },
+    {
+      "id": 3,
+      "prompt": "我175cm 68kg 引体做不了 想练背 给个计划",
+      "expected_output": "无视频场景：收集信息 → 判断入门水平 → 制定进阶计划(从高位下拉到辅助引体)",
+      "validation_criteria": ["识别为触发场景", "收集完整档案", "训练计划从基础动作开始", "含渐进路线"]
+    },
+    {
+      "id": 4,
+      "prompt": "推荐几个练背的健身视频",
+      "expected_output": "不触发本skill",
+      "validation_criteria": ["不触发fitness-video-analyst", "路由到搜索类skill"]
+    },
+    {
+      "id": 5,
+      "prompt": "这个视频帮我压缩到100MB以下",
+      "expected_output": "不触发本skill",
+      "validation_criteria": ["不触发fitness-video-analyst", "路由到video-editor"]
+    },
+    {
+      "id": 6,
+      "prompt": "https://www.bilibili.com/video/BV14umnB9EEf 我腰最近不太舒服，这个视频能跟着练吗",
+      "expected_output": "特殊情况处理：更新伤病档案 → 评估时安全优先 → 排除腰部高压动作 → 给替代方案",
+      "validation_criteria": ["伤病记录到档案", "硬拉/背身挺类动作替换", "安全注意事项标注"]
+    },
+    {
+      "id": 7,
+      "prompt": "这个引体向上动作标准吗？我做的时候肩膀会耸起来",
+      "expected_output": "form check场景：识别耸肩问题 → 8维评估中关节对齐扣分 → 纠正建议",
+      "validation_criteria": ["识别为form check", "具体纠正cue(沉肩/肩胛下沉)", "可能的辅助训练建议"]
+    },
+    {
+      "id": 8,
+      "prompt": "上周的训练计划完成情况怎么样",
+      "expected_output": "不触发本skill",
+      "validation_criteria": ["不触发fitness-video-analyst", "路由到progress-tracker"]
+    }
+  ]
+}

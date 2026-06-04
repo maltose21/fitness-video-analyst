@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>训练计划 | 别再练高位下拉了_背部训练从拉到夯</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --success: #16a34a;
+            --warning: #ea580c;
+            --danger: #dc2626;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            color: var(--text);
+            margin: 30px 0 15px;
+            padding-left: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        h3 { font-size: 1.1rem; margin: 15px 0 10px; }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .overview-item {
+            text-align: center;
+            padding: 15px;
+            background: var(--bg);
+            border-radius: 6px;
+        }
+
+        .overview-item .label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .overview-item .value {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--bg);
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .score {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .score.high { color: var(--success); }
+        .score.medium { color: var(--warning); }
+        .score.low { color: var(--danger); }
+
+        .action-card {
+            margin-bottom: 20px;
+            border-left: 4px solid var(--border);
+            padding-left: 15px;
+        }
+
+        .action-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .action-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .action-timestamp {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: var(--bg);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .dimension-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .dimension-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 12px;
+            background: var(--bg);
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .video-slices {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .video-slice {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: var(--bg);
+            border-radius: 6px;
+        }
+
+        .video-slice-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.7rem;
+        }
+
+        .video-slice a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .video-slice a:hover {
+            text-decoration: underline;
+        }
+
+        .notes {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .notes h3 {
+            color: #92400e;
+            margin-top: 0;
+        }
+
+        .notes ul {
+            margin-left: 20px;
+        }
+
+        .notes li {
+            margin-bottom: 5px;
+            color: #78350f;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .card { box-shadow: none; border: 1px solid var(--border); }
+            .container { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏋️ 训练计划 | 别再练高位下拉了_背部训练从拉到夯</h1>
+
+        <div class="card">
+            <h2>📺 视频概览</h2>
+            <div class="overview-grid">
+                <div class="overview-item">
+                    <div class="label">来源</div>
+                    <div class="value">B站</div>
+                </div>
+                <div class="overview-item">
+                    <div class="label">时长</div>
+                    <div class="value">6.5 分钟</div>
+                </div>
+                <div class="overview-item">
+                    <div class="label">动作数</div>
+                    <div class="value">2 个</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🎯 动作分解与评估</h2>
+
+        <div class="action-card">
+            <div class="action-header">
+                <span class="action-name">动作 1: 高位下拉</span>
+                <span class="action-timestamp">00:00 - 02:30</span>
+            </div>
+            <div class="dimension-grid">
+                <div class="dimension-item">
+                    <span>动作质量</span>
+                    <span class="score">8/10</span>
+                </div>
+                <div class="dimension-item">
+                    <span>关节对齐</span>
+                    <span class="score">7/10</span>
+                </div>
+                <div class="dimension-item">
+                    <span>关节活动度</span>
+                    <span class="score">7/10</span>
+                </div>
+                <div class="dimension-item">
+                    <span>节奏与张力</span>
+                    <span class="score">6/10</span>
+                </div>
+                <div class="dimension-item">
+                    <span>呼吸配合</span>
+                    <span class="score">7/10</span>
+                </div>
+                <div class="dimension-item">
+                    <span>肌肉激活</span>
+                    <span class="score">8/10</span>
+                </div>
+                <div class="dimension-item">
+                    <span>安全风险</span>
+                    <span class="score">8/10</span>
+                </div>
+                <div class="dimension-item">
+                    <span>强度估算</span>
+                    <span class="score">7/10</span>
+                </div>
+            </div>
+            <p><strong>综合评分:</strong> <span class="score medium">7.3/10</span></p>
+            <p><strong>动作要点:</strong> 固定器械入门动作，新手友好，重点练背阔肌宽度</p>
+            <p><strong>推荐训练参数:</strong> 4组 × 10次，休息90秒，节奏2-1-1</p>
+        </div>
+
+        <div class="action-card">
+            <div class="action-header">
+                <span class="action-name">动作 2: 引体向上</span>
+                <span class="action-timestamp">02:30 - 04:00</span>
+            </div>
+            <div class="dimension-grid">
+                <div class="dimension-item">
+                    <span>动作质量</span>
+                    <span class="score">9/10</span>
+                </div>
+                <div class="dimension-item">
+                    <span>关节对齐</span>
+                    <span class="score">8/10</span>
+                </div>
+                <div class="dimension-item">
+                    <span>关节活动度</span>
+                    <span class="score">8/10</span>
+                </div>
+                <div class="dimension-item">
+                    <span>节奏与张力</span>
+                    <span class="score">8/10</span>
+                </div>
+                <div class="dimension-item">
+                    <span>呼吸配合</span>
+                    <span class="score">8/10</span>
+                </div>
+                <div class="dimension-item">
+                    <span>肌肉激活</span>
+                    <span class="score">9/10</span>
+                </div>
+                <div class="dimension-item">
+                    <span>安全风险</span>
+                    <span class="score">7/10</span>
+                </div>
+                <div class="dimension-item">
+                    <span>强度估算</span>
+                    <span class="score">9/10</span>
+                </div>
+            </div>
+            <p><strong>综合评分:</strong> <span class="score high">8.3/10</span></p>
+            <p><strong>动作要点:</strong> 自重练背王牌，动作模式完整，发力要求高</p>
+            <p><strong>推荐训练参数:</strong> 4-5组 × 6-8次，休息2-3分钟，节奏2-1-1</p>
+        </div>
+
+        </div>
+
+        <div class="card">
+            <h2>📋 完整训练计划</h2>
+            <h3>🔥 热身（5-10分钟）</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>动作</th>
+                        <th>组数</th>
+                        <th>次数</th>
+                        <th>说明</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>肩胛激活（W/Y/T）</td>
+                        <td>1</td>
+                        <td>10次</td>
+                        <td>激活肩胛稳定肌群</td>
+                    </tr>
+                    <tr>
+                        <td>髋关节激活</td>
+                        <td>1</td>
+                        <td>10次/侧</td>
+                        <td>踝、膝、髋联动</td>
+                    </tr>
+                    <tr>
+                        <td>动态拉伸</td>
+                        <td>1</td>
+                        <td>5分钟</td>
+                        <td>提升肌肉温度</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>💪 主训练</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>顺序</th>
+                        <th>动作</th>
+                        <th>组数</th>
+                        <th>次数</th>
+                        <th>休息</th>
+                        <th>节奏</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>高位下拉</td>
+                        <td>4</td>
+                        <td>10</td>
+                        <td>90秒</td>
+                        <td>2-1-1</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>引体向上</td>
+                        <td>4</td>
+                        <td>6-8</td>
+                        <td>2-3分钟</td>
+                        <td>2-1-1</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>🧘 冷身拉伸</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>动作</th>
+                        <th>时间/次数</th>
+                        <th>说明</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>背阔肌拉伸</td>
+                        <td>30秒/侧</td>
+                        <td>门框拉伸</td>
+                    </tr>
+                    <tr>
+                        <td>胸肌拉伸</td>
+                        <td>30秒/侧</td>
+                        <td>墙角拉伸</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p><strong>总训练时长:</strong> 约 40-50 分钟</p>
+        </div>
+
+        <div class="card">
+            <h2>🎬 动作视频切片</h2>
+            <p>以下视频切片已保存至本地，点击即可播放：</p>
+            <div class="video-slices">
+            </div>
+        </div>
+
+        <div class="card notes">
+            <h3>⚠️ 注意事项</h3>
+            <ul>
+                <li>本训练计划仅供参考，不能替代专业教练面对面指导</li>
+                <li>如有慢性疾病、运动损伤或特殊需求，请在专业教练监督下执行</li>
+                <li>训练前请做好热身，训练后请做好拉伸放松</li>
+                <li>如有不适，请立即停止训练并咨询医生</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p>训练计划由 Fitness Video Analyst Agent Team 生成 | 生成日期: 2026-05-08</p>
+            <p>基于国际私教认证标准（ACE, NASM, ACSM, NSCA）制定</p>
+        </div>
+    </div>
+</body>
+</html>
